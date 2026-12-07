@@ -1,0 +1,24 @@
+# 渲染输出与临时分片缓存
+dist/
+work/
+_work_*/
+asset/act7/clips_60fps/
+
+# 忽略根级和临时导出的视频与大音频文件（保留 asset/act7/clips_video/*.mp4 与 asset/music/*.mp3）
+*.mp4
+!asset/act7/clips_video/*.mp4
+*.wav
+*.m4a
+*.tmp
+*.log
+
+# 凭证与本地环境
+.env
+.env.*
+*auth*.json
+*credentials*.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

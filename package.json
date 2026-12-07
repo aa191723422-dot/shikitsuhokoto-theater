@@ -1,0 +1,27 @@
+{
+  "name": "shikitsuhokoto-theater",
+  "version": "4.0.0",
+  "description": "《妖狐淫刀 · 淫神·四季津穗琴》全七幕原生 60fps 伪 3D WebGL2 + Canvas2D 同人剧场版完整源码、音画工具链与一键离线渲染工程",
+  "private": false,
+  "scripts": {
+    "start": "node serve.cjs",
+    "serve": "node serve.cjs --no-open",
+    "unpack-clips": "node tools/unpack_clips.cjs",
+    "audit": "node tools/audit_master.cjs",
+    "render:1080p": "node tools/render.cjs --act=9 --w=1920 --h=1080 --fps=60 --workers=3 --seg-frames=3600 --resume=1 --out=dist/shikitsuhokoto_complete_1080p60.mp4",
+    "render:4k": "node tools/render.cjs --act=9 --w=3840 --h=2160 --fps=60 --codec=hevc_qsv --crf=23 --jq=0.90 --workers=3 --seg-frames=3600 --resume=1 --out=dist/shikitsuhokoto_complete_4K60.mp4",
+    "render:act7": "node tools/render.cjs --act=8 --w=1920 --h=1080 --fps=60 --workers=2 --out=dist/shikitsuhokoto_act7_ed_1080p60.mp4"
+  },
+  "keywords": [
+    "webgl2",
+    "canvas2d",
+    "2.5d",
+    "pixel-art",
+    "anime-mv",
+    "ffmpeg",
+    "procedural-animation",
+    "theater"
+  ],
+  "author": "yaohu & Gemini",
+  "license": "MIT"
+}

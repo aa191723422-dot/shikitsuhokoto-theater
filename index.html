@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231c0d18' stroke='%23f5c878' stroke-width='3'/%3E%3Cpath d='M16 14 L26 28 L38 28 L48 14 L46 38 L32 50 L18 38 Z' fill='%23f6b852'/%3E%3C/svg%3E" />
+  <title>妖狐淫刀 · 淫神·四季津穗琴（全七幕 4K60 伪 3D 同人剧场版）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #050307;
+      color: #f3e4ec;
+      font-family: "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      background: #000;
+      box-shadow: 0 0 70px rgba(170, 20, 75, 0.28);
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+    #ov-canvas {
+      image-rendering: auto;
+      pointer-events: none;
+    }
+    body.render-mode .canvas-wrap {
+      width: 100vw;
+      height: 100vh;
+      box-shadow: none;
+    }
+    body.render-mode #controls,
+    body.render-mode #start-overlay,
+    body.render-mode #loading-status {
+      display: none !important;
+    }
+
+    #loading-status {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 2, 8, 0.94);
+      font-size: 20px;
+      letter-spacing: 2px;
+      z-index: 30;
+    }
+
+    #start-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(42, 10, 28, 0.68), rgba(4, 2, 7, 0.92));
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      z-index: 20;
+    }
+    #start-overlay.ready { display: flex; }
+    #start-overlay h1 {
+      font-size: clamp(24px, 3.2vw, 46px);
+      letter-spacing: 5px;
+      color: #fff2e0;
+      text-shadow: 0 0 28px rgba(235, 70, 125, 0.78);
+    }
+    #start-overlay p {
+      max-width: 820px;
+      line-height: 1.7;
+      font-size: clamp(13px, 1.3vw, 17px);
+      color: #e8c6d6;
+      letter-spacing: 1.5px;
+    }
+    #start-overlay .play-pill {
+      margin-top: 12px;
+      padding: 14px 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 198, 130, 0.85);
+      background: linear-gradient(135deg, rgba(165, 24, 68, 0.75), rgba(44, 118, 152, 0.72));
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    #start-overlay:hover .play-pill {
+      transform: scale(1.06);
+      box-shadow: 0 10px 40px rgba(145, 228, 255, 0.35);
+    }
+    #start-overlay .sub-tip {
+      margin-top: 4px;
+      font-size: 13px;
+      color: rgba(232, 206, 218, 0.72);
+    }
+    #start-overlay .bili-link {
+      margin-top: 2px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 114, 153, 0.55);
+      background: rgba(251, 114, 153, 0.14);
+      color: #ffbfd2;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    #start-overlay .bili-link:hover {
+      background: rgba(251, 114, 153, 0.30);
+      border-color: rgba(255, 170, 196, 0.90);
+      color: #fff;
+    }
+
+    #controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 18px 14px;
+      background: linear-gradient(to top, rgba(6, 2, 10, 0.95), rgba(6, 2, 10, 0.72) 68%, rgba(6, 2, 10, 0.0));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 15;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #controls.autohide {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: rgba(55, 14, 34, 0.88);
+      border: 1px solid rgba(225, 108, 155, 0.52);
+      border-radius: 5px;
+      color: #ffeaf2;
+      padding: 5px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    button:hover {
+      background: rgba(138, 24, 68, 0.92);
+      border-color: rgba(255, 178, 208, 0.85);
+    }
+    .act-tab {
+      background: rgba(18, 14, 32, 0.88);
+      border-color: rgba(140, 195, 255, 0.45);
+      color: #d6ecff;
+      font-weight: 600;
+    }
+    .act-tab.active {
+      background: linear-gradient(135deg, rgba(32, 114, 162, 0.94), rgba(148, 36, 82, 0.90));
+      border-color: #9af0ff;
+      color: #fff;
+    }
+    #seek-bar {
+      flex: 1;
+      min-width: 220px;
+      accent-color: #e83e74;
+      cursor: pointer;
+    }
+    #vol-slider {
+      width: 78px;
+      accent-color: #8eeeff;
+      cursor: pointer;
+    }
+    #time-label {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #f0d6e2;
+      min-width: 132px;
+    }
+    #shot-label {
+      font-size: 13px;
+      color: #f6b2ce;
+      max-width: 360px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #shot-jumps {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .shot-chip {
+      padding: 3px 9px;
+      font-size: 12px;
+      background: rgba(24, 10, 26, 0.85);
+      border-color: rgba(212, 166, 128, 0.42);
+      color: #f8e4cc;
+    }
+    .hint {
+      margin-left: auto;
+      font-size: 12px;
+      color: rgba(220, 195, 208, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="canvas-wrap">
+      <canvas id="gl-canvas"></canvas>
+      <canvas id="ov-canvas"></canvas>
+    </div>
+  </div>
+
+  <div id="loading-status">正在初始化全七幕伪 3D 剧场引擎……</div>
+
+  <div id="start-overlay">
+    <h1 id="start-title">妖狐淫刀 · 淫神·四季津穗琴（全七幕完整剧场版）</h1>
+    <p id="start-sub">17分35秒原生60fps一镜到底 · WebGL2伪3D终极神战 × 虚无崩域破晓 × 原创手书ED《归途 · 大灵树下》</p>
+    <div class="play-pill">▶ 点击开始带声播放</div>
+    <a class="bili-link" href="https://www.bilibili.com/video/BV13nCVzEErx/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🎬 想看 4K60 压制完整成品视频？前往 B 站观看正片 (BV13nCVzEErx) ↗</a>
+    <div class="sub-tip">建议佩戴耳机 · 按 F 全屏观影 · 按 Space 暂停 · 鼠标静止 4 秒自动隐藏控制栏</div>
+  </div>
+
+  <div id="controls">
+    <div class="ctrl-row">
+      <button class="act-tab active" data-act="9">★ 全七幕完整剧场版 (17:35)</button>
+      <button class="act-tab" data-act="6">第一~五幕合集 (11:46)</button>
+      <button class="act-tab" data-act="0">一二幕 (3:32)</button>
+      <button class="act-tab" data-act="3">第三幕 (3:28)</button>
+      <button class="act-tab" data-act="4">第四幕 (1:34)</button>
+      <button class="act-tab" data-act="5">第五幕 (3:12)</button>
+      <button class="act-tab" data-act="7">第六幕 (1:49)</button>
+      <button class="act-tab" data-act="8">第七幕手书ED (4:00)</button>
+    </div>
+    <div class="ctrl-row">
+      <button id="btn-play">播放 (Space)</button>
+      <button id="btn-mute">静音 (M)</button>
+      <input id="vol-slider" type="range" min="0" max="1" value="0.85" step="0.02" title="主音量" />
+      <button id="btn-full">全屏 (F)</button>
+      <input id="seek-bar" type="range" min="0" max="1054.8" value="0" step="0.01" />
+      <span id="time-label">0:00.00 / 17:34.80</span>
+      <span id="shot-label">[S01]</span>
+    </div>
+    <div class="ctrl-row">
+      <div id="shot-jumps"></div>
+      <span class="hint">Space 播放/暂停 · ←/→ 步进 · F 全屏 · H 隐藏控制栏 · D 调试 HUD</span>
+    </div>
+  </div>
+
+  <script src="src/assets.js"></script>
+  <script src="src/util.js"></script>
+  <script src="src/m3.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/gl3d.js"></script>
+  <script src="src/post.js"></script>
+  <script src="src/overlay.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/tl_act1.js"></script>
+  <script src="src/tl_act2.js"></script>
+  <script src="src/tl_full.js"></script>
+  <script src="src/tl_act3.js"></script>
+  <script src="src/tl_act4.js"></script>
+  <script src="src/tl_act5.js"></script>
+  <script src="src/tl_act6.js"></script>
+  <script src="src/assets_act7.js"></script>
+  <script src="src/act7_renderer.js"></script>
+  <script src="src/tl_act7.js"></script>
+  <script src="src/tl_master.js"></script>
+  <script src="src/tl_complete.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

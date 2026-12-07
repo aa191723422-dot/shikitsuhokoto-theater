@@ -1,0 +1,37 @@
+{
+  "clip_01_rescue": {
+    "fps": 60,
+    "count": 900,
+    "src": "asset/act7/clips_video/clip_01_rescue.mp4"
+  },
+  "clip_02_shrine_dlg": {
+    "fps": 60,
+    "count": 960,
+    "src": "asset/act7/clips_video/clip_02_shrine_dlg.mp4"
+  },
+  "clip_03_shrine_watch": {
+    "fps": 60,
+    "count": 600,
+    "src": "asset/act7/clips_video/clip_03_shrine_watch.mp4"
+  },
+  "clip_04_cave_dlg": {
+    "fps": 60,
+    "count": 690,
+    "src": "asset/act7/clips_video/clip_04_cave_dlg.mp4"
+  },
+  "clip_05_kyoto_dlg": {
+    "fps": 60,
+    "count": 633,
+    "src": "asset/act7/clips_video/clip_05_kyoto_dlg.mp4"
+  },
+  "clip_06_forest_dlg": {
+    "fps": 60,
+    "count": 660,
+    "src": "asset/act7/clips_video/clip_06_forest_dlg.mp4"
+  },
+  "clip_07_finale_dlg": {
+    "fps": 60,
+    "count": 720,
+    "src": "asset/act7/clips_video/clip_07_finale_dlg.mp4"
+  }
+}
