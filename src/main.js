@@ -59,7 +59,7 @@
     },
     8: {
       title: '第七幕 · 原创手书 ED《归途 · 大灵树下》',
-      sub: '原版60fps实录 × GPT-2.6 2.5K水彩原画 × 一镜到底回到最初的家 × 致敬 Colorjerry（4分00秒）',
+      sub: '原版60fps实录 × GPT-2.6 2.5K水彩原画 × 一镜到底回到最初的家 × 致敬 ColorJelly（4分00秒）',
       build: () => MV.buildAct7Timeline(),
     },
   };

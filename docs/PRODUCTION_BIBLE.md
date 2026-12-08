@@ -57,7 +57,7 @@
 | **FFmpeg / FFprobe** | `9.0.1`（WinGet，已在 PATH） | MJPEG 管道编码 H.264 60fps、`-filter_complex` 多轨混音封装、响度质检 |
 | **SoX** | `14.4.2`（`ChrisBagwell.SoX`，WinGet 已装并注册 `sox`） | 高精度重采样、无伪影变速变调、音频预处理 |
 | **Python 音频栈** | Python `3.14.6`：`pedalboard 0.9.26`、`soundfile 0.14.0`、`scipy`、`numpy`、`PIL` | 影院级大殿混响/压缩/限幅母带、物理次声波/弦乐/铜管合成、联系表拼图 |
-| **原版游戏无损解包数据** | `.\.gemini\antigravity\brain\febf7e8a-6a34-43b9-9b87-55638f343040\scratch\yaohu_unpack\Data\` | 全量只读精灵（`Picture/`、`CharaChip/`、`SystemFile/`）、真人 Foley（`SE/`）与原版配乐（`BGM/`） |
+| **原版游戏无损解包数据** | `<original-game>/Data/` | 全量只读精灵（`Picture/`、`CharaChip/`、`SystemFile/`）、真人 Foley（`SE/`）与原版配乐（`BGM/`） |
 
 > **关键兼容坑备忘（务必牢记）**：
 > - **FFmpeg 9.0.1** 已移除旧参数 `-filter_complex_script`，必须使用 `-filter_complex` 单行传参（已在 `tools/render.cjs` 固化）。

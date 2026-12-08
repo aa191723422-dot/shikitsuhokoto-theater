@@ -1986,7 +1986,7 @@
           kicker: 'ORIGINAL WORK · 原作',
           rows: [
             { role: '游戏原作', name: '《妖狐淫刀》' },
-            { role: '原作作者', name: 'Colorjerry' },
+            { role: '原作作者', name: 'ColorJelly（みつかど）' },
           ],
           note: '',
         },

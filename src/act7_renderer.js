@@ -2123,7 +2123,7 @@
     ctx.restore();
   }
 
-  // M16 (217.0s ~ 239.5s)：圣洁白光花瓣漫屏 -> 《妖狐淫刀 Fin》烫金墨书 + 六人彩蛋 -> 致敬原作者 Colorjerry
+  // M16 (217.0s ~ 239.5s)：圣洁白光花瓣漫屏 -> 《妖狐淫刀 Fin》烫金墨书 + 六人彩蛋 -> 致敬原作者 ColorJelly（みつかど）
   function renderFinTribute(ctx, W, H, t) {
     const dt = t - 217.0;
     if (dt < 0) return;
@@ -2228,7 +2228,7 @@
 
     const lines = [
       { text: '此片献给所有热爱《妖狐淫刀》的玩家', y: H * 0.565, t0: 7.0, font: '600 38px "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif', col: '#4a3222' },
-      { text: '谨致敬原作者 Colorjerry', y: H * 0.635, t0: 9.4, font: '700 40px "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif', col: '#9b5c28' },
+      { text: '谨致敬原作者 ColorJelly（みつかど）', y: H * 0.635, t0: 9.4, font: '700 40px "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif', col: '#9b5c28' },
       { text: '感谢你以温柔与热血铸就这段羁绊，照亮并陪伴了我们的童年与青春', y: H * 0.702, t0: 11.6, font: '500 30px "Noto Serif SC", "Microsoft YaHei", serif', col: '#694f3a' },
     ];
     for (const ln of lines) {
@@ -2356,7 +2356,7 @@
       renderEpilogueAlbum(ctx, W, H, t);
     }
 
-    // 段落 F：M16 白光落幕 · 妖狐淫刀 Fin 与致敬 Colorjerry（217.0 ~ 239.5s）
+    // 段落 F：M16 白光落幕 · 妖狐淫刀 Fin 与致敬 ColorJelly（217.0 ~ 239.5s）
     if (t >= 217.0) {
       renderFinTribute(ctx, W, H, t);
     }
